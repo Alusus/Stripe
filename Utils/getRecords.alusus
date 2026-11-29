@@ -27,7 +27,10 @@
             if startId == "" {
                 requestUrl = url;
             } else {
-                requestUrl = String.format("%s?starting_after=%s", url.buf, startId.buf);
+                // The url may already have query parameters, such as filters.
+                def separator: Char = '?';
+                if url.find('?') != -1 separator = '&';
+                requestUrl = String.format("%s%cstarting_after=%s", url.buf, separator, startId.buf);
             }
             def request: Net.Request(requestUrl, key, String("Bearer"));
             request.verbose = verbose;
