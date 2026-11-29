@@ -24,6 +24,13 @@
         );
     }
 
+    // Lists all the invoices that match the given query parameters, such as "customer=cus_x&status=open".
+    func getInvoices(key: String, parameters: String, verbose: Bool): Possible[Array[SrdRef[Invoice]]] {
+        return getRecords[Invoice, convertToInvoice](
+            key, String("https://api.stripe.com/v1/invoices?limit=100&") + parameters, -1, String(), verbose
+        );
+    }
+
     // Creates a draft invoice and returns its id.
     func createInvoice(key: String, parameters: String, verbose: Bool): Possible[String] {
         return postRecord(key, String("https://api.stripe.com/v1/invoices"), parameters, verbose);

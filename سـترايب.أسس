@@ -199,6 +199,7 @@
         عرف هات_طرق_الدفع: لقب getPaymentMethods؛
         عرف هات_طريقة_دفع: لقب getPaymentMethod؛
         عرف هات_رموز_الترويج: لقب getPromotionCodes؛
+        عرف هات_الفواتير: لقب getInvoices؛
         عرف هات_فاتورة: لقب getInvoice؛
         عرف أنشئ_فاتورة: لقب createInvoice؛
         عرف اعتمد_فاتورة: لقب finalizeInvoice؛
