@@ -19,8 +19,8 @@
 
 @merge module Stripe {
     class Source {
-        def amount: Float = 0;
-        def sourceType: String = "card";
+        var amount: Float = 0;
+        var sourceType: String = "card";
 
         handler this~init() {
         }

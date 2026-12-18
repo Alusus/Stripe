@@ -19,7 +19,7 @@
 
 @merge module Stripe {
     class BillingDetails {
-        def address: SrdRef[Address];
+        var address: SRef[Address];
         def email: String;
         def name: String;
         def phone: String;
@@ -28,7 +28,7 @@
         }
 
         handler this~init(
-            address: SrdRef[Address], email: String, name: String, phone: String
+            address: SRef[Address], email: String, name: String, phone: String
         ) {
             this.address = address;
             this.email = email;

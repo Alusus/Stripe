@@ -20,13 +20,13 @@
 @merge module Stripe {
     func getCheckoutSessions(
         key: String, limit: int, startId: String, verbose: Bool
-    ): Possible[Array[SrdRef[CheckoutSession]]] {
+    ): Possible[Array[SRef[CheckoutSession]]] {
         return getRecords[CheckoutSession, convertToCheckoutSession](
             key, String("https://api.stripe.com/v1/checkout/sessions"), limit, startId, verbose
         );
     }
 
-    func getCheckoutSession(key: String, checkoutId: String, verbose: Bool): Possible[SrdRef[CheckoutSession]] {
+    func getCheckoutSession(key: String, checkoutId: String, verbose: Bool): Possible[SRef[CheckoutSession]] {
         return getRecord[CheckoutSession, convertToCheckoutSession](
             key, "https://api.stripe.com/v1/checkout/sessions", checkoutId, verbose
         );
@@ -60,9 +60,9 @@
         return createCheckoutSession(key, parameters, verbose);
     }
 
-    func convertToCheckoutSession(checkoutSessionJson: Json): SrdRef[CheckoutSession] {
-        def checkoutSession: SrdRef[CheckoutSession];
-        checkoutSession = SrdRef[CheckoutSession]().{
+    func convertToCheckoutSession(checkoutSessionJson: Json): SRef[CheckoutSession] {
+        var checkoutSession: SRef[CheckoutSession];
+        checkoutSession = SRef[CheckoutSession]().{
             alloc()~init(
                 checkoutSessionJson("id"),
                 checkoutSessionJson("client_reference_id"),

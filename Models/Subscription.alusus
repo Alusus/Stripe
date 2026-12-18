@@ -31,7 +31,7 @@
         def description: String;
         def status: String;
         def trialEnd: Int[64];
-        def currency: String = "usd";
+        var currency: String = "usd";
         def customerId: String;
         def collectionMethod: String;
         def metadata: Map[String, String];

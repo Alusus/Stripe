@@ -23,7 +23,7 @@
         def active: Bool;
         def code: String;
         def livemode: Bool;
-        def coupon: SrdRef[Coupon];
+        var coupon: SRef[Coupon];
 
         handler this~init() {}
 
@@ -32,7 +32,7 @@
             active: Bool,
             code: String,
             livemode: Bool,
-            coupon: SrdRef[Coupon]
+            coupon: SRef[Coupon]
         ) {
             this.id = id;
             this.active = active;

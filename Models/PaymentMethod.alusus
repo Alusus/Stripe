@@ -20,9 +20,9 @@
 @merge module Stripe {
     class PaymentMethod {
         def id: String;
-        def billingDetails: SrdRef[BillingDetails];
+        var billingDetails: SRef[BillingDetails];
         def created: Int[64];
-        def currency: String = "usd";
+        var currency: String = "usd";
         def customerId: String;
         def expYear: Int;
         def expMonth: Int;
@@ -33,7 +33,7 @@
         }
 
         handler this~init(
-            id: String, billingDetails: SrdRef[BillingDetails], created: Int[64], expYear: Int, expMonth: Int,
+            id: String, billingDetails: SRef[BillingDetails], created: Int[64], expYear: Int, expMonth: Int,
             currency: String, last4: String, type: String
         ) {
             this.id = id;

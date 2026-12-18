@@ -22,7 +22,7 @@
         def id: String;
         def cancelUrl: String;
         def uniqeId: String;
-        def currency: String = "usd";
+        var currency: String = "usd";
         def customerId: String;
         def lineItems: String;
         def mode: String;

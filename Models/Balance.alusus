@@ -19,15 +19,15 @@
 
 @merge module Stripe {
     class Balance {
-        def amount: Float = 0;
-        def currency: String = "usd";
-        def sources: Array[SrdRef[Source]];
+        var amount: Float = 0;
+        var currency: String = "usd";
+        var sources: Array[SRef[Source]];
         def balanceType: String;
 
         handler this~init() {
         }
 
-        handler this~init(amount: Float, currency: String, sources: Array[SrdRef[Source]], balanceType: String) {
+        handler this~init(amount: Float, currency: String, sources: Array[SRef[Source]], balanceType: String) {
             this.amount = amount;
             this.currency = currency;
             this.sources = sources;

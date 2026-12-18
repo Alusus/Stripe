@@ -18,27 +18,27 @@
  */
 
 @merge module Stripe {
-    func getBalance(key: String, verbose: Bool): Possible[Array[SrdRef[Balance]]] {
-        def balanceArray: Array[SrdRef[Balance]];
-        def sourceArray: Array[SrdRef[Source]];
+    func getBalance(key: String, verbose: Bool): Possible[Array[SRef[Balance]]] {
+        var balanceArray: Array[SRef[Balance]];
+        var sourceArray: Array[SRef[Source]];
         def request: Net.Request(String("https:/api.stripe.com/v1/balance"), key, String("Bearer"));
         request.verbose = verbose;
         request.get();
         if request.responseHttpStatus == 401 {
-            return Possible[Array[SrdRef[Balance]]].failure(Errors.unauthenticated());
+            return Possible[Array[SRef[Balance]]].failure(Errors.unauthenticated());
         } else if request.responseHttpStatus == 0 {
-            return Possible[Array[SrdRef[Balance]]].failure(Errors.connection());
+            return Possible[Array[SRef[Balance]]].failure(Errors.connection());
         } else if request.responseHttpStatus != 200 {
-            return Possible[Array[SrdRef[Balance]]].failure(Errors.unexpected());
+            return Possible[Array[SRef[Balance]]].failure(Errors.unexpected());
         }
-        def balanceObject: Json = request.responseBody;
-        def i: int = 0;
-        def j: int = 0;
-        def source: SrdRef[Source];
-        def balance: SrdRef[Balance];
+        var balanceObject: Json = request.responseBody;
+        var i: int = 0;
+        var j: int = 0;
+        var source: SRef[Source];
+        var balance: SRef[Balance];
         for i = 0, i < balanceObject("available").getLength(), i += 1 {
             for j = 0, j < balanceObject("available")(i)("source_types").getLength(), j++ {
-                source = SrdRef[Source]().{
+                source = SRef[Source]().{
                     alloc()~init(
                         String.parseFloat(
                             balanceObject("available")(i)("source_types").values(j)
@@ -48,7 +48,7 @@
                 }
                 sourceArray.add(source);
             }
-            balance = SrdRef[Balance](). {
+            balance = SRef[Balance](). {
                 alloc()~init(
                     balanceObject("available")(i)("amount"),
                     balanceObject("available")(i)("currency"),
@@ -60,7 +60,7 @@
         }
         for i = 0, i < balanceObject("pending").getLength(), i += 1 {
             for j = 0, j < balanceObject("pending")(i)("source_types").getLength(), j++ {
-                source = SrdRef[Source]().{
+                source = SRef[Source]().{
                     alloc()~init(
                         balanceObject("pending")(i)("source_types")(j),
                         balanceObject("pending")(i)("source_types").getKey(j)
@@ -68,7 +68,7 @@
                 }
                 sourceArray.add(source);
             }
-            balance = SrdRef[Balance]().{
+            balance = SRef[Balance]().{
                 alloc()~init(
                     balanceObject("available")(i)("amount"),
                     balanceObject("available")(i)("currency"),
@@ -79,7 +79,7 @@
             balanceArray.add(balance);
             sourceArray.clear();
         }
-        return Possible[Array[SrdRef[Balance]]].success(balanceArray);
+        return Possible[Array[SRef[Balance]]].success(balanceArray);
     }
 }
 
