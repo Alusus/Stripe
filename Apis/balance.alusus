@@ -21,7 +21,7 @@
     func getBalance(key: String, verbose: Bool): Possible[Array[SRef[Balance]]] {
         var balanceArray: Array[SRef[Balance]];
         var sourceArray: Array[SRef[Source]];
-        def request: Net.Request(String("https:/api.stripe.com/v1/balance"), key, String("Bearer"));
+        def request: Net.Request(String("https://api.stripe.com/v1/balance"), key, String("Bearer"));
         request.verbose = verbose;
         request.get();
         if request.responseHttpStatus == 401 {

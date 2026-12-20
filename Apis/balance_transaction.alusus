@@ -22,13 +22,13 @@
         key: String, limit: Int, startId: String, verbose: Bool
     ): Possible[Array[SRef[BalanceTransaction]]] {
         return getRecords[BalanceTransaction, convertToBalanceTransaction](
-            key, String("https:/api.stripe.com/v1/balance_transactions"), limit, startId, verbose
+            key, String("https://api.stripe.com/v1/balance_transactions"), limit, startId, verbose
         );
     }
 
-    func getBalanceTransaction(key: String, id: String, verbose: Bool): SRef[BalanceTransaction] {
+    func getBalanceTransaction(key: String, id: String, verbose: Bool): Possible[SRef[BalanceTransaction]] {
         return getRecord[BalanceTransaction, convertToBalanceTransaction](
-            key, "https:/api.stripe.com/v1/balance_transactions", id, verbose
+            key, "https://api.stripe.com/v1/balance_transactions", id, verbose
         );
     }
 
