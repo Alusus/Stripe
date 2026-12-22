@@ -18,14 +18,14 @@
  */
 
 @merge module Stripe {
-    func getInvoice(key: String, invoiceId: String, verbose: Bool): Possible[SrdRef[Invoice]] {
+    func getInvoice(key: String, invoiceId: String, verbose: Bool): Possible[SRef[Invoice]] {
         return getRecord[Invoice, convertToInvoice](
             key, "https://api.stripe.com/v1/invoices", invoiceId, verbose
         );
     }
 
     // Lists all the invoices that match the given query parameters, such as "customer=cus_x&status=open".
-    func getInvoices(key: String, parameters: String, verbose: Bool): Possible[Array[SrdRef[Invoice]]] {
+    func getInvoices(key: String, parameters: String, verbose: Bool): Possible[Array[SRef[Invoice]]] {
         return getRecords[Invoice, convertToInvoice](
             key, String("https://api.stripe.com/v1/invoices?limit=100&") + parameters, -1, String(), verbose
         );
@@ -57,21 +57,20 @@
         );
     }
 
-    func convertToInvoice(invoiceJson: Json): SrdRef[Invoice] {
-        def metadata: Map[String, String];
-        def i: Int;
-        for i = 0, i < invoiceJson("metadata").getLength(), ++i {
+    func convertToInvoice(invoiceJson: Json): SRef[Invoice] {
+        var metadata: Map[String, String];
+        for i: Int = 0, i < invoiceJson("metadata").getLength(), ++i {
             metadata(invoiceJson("metadata").getKey(i)) = invoiceJson("metadata")(i);
         }
-        def statusStr: Nullable[String] = invoiceJson("status");
-        def status: Nullable[InvoiceStatus];
+        var statusStr: Nullable[String] = invoiceJson("status");
+        var status: Nullable[InvoiceStatus];
         if not statusStr.isNull {
             status.isNull = false;
             status.value.val = statusStr.value;
         }
-        def collectionMethod: InvoiceCollectionMethod;
+        var collectionMethod: InvoiceCollectionMethod;
         collectionMethod.val = invoiceJson("collection_method");
-        return SrdRef[Invoice]()~use_in(self) no_injection {
+        return SRef[Invoice]()~use_in(self) no_injection {
             self.alloc()~init(
                 invoiceJson("id"),
                 invoiceJson("customer"),

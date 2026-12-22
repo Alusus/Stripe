@@ -95,7 +95,7 @@ import "Errors";
             return Stripe.createCustomer(this.key, parameters, this.verbose);
         }
 
-        handler this.deleteCustomer(customerId: String): SrdRef[Error] {
+        handler this.deleteCustomer(customerId: String): SRef[Error] {
             return Stripe.deleteCustomer(this.key, customerId, this.verbose);
         }
         handler this.doesCustomerHaveDefaultPaymentMethod(customerId: String): Bool {
@@ -220,11 +220,11 @@ import "Errors";
 
         // Invoice APIs
 
-        handler this.getInvoice(invoiceId: String): Possible[SrdRef[Invoice]] {
+        handler this.getInvoice(invoiceId: String): Possible[SRef[Invoice]] {
             return Stripe.getInvoice(this.key, invoiceId, this.verbose);
         }
 
-        handler this.getInvoices(parameters: String): Possible[Array[SrdRef[Invoice]]] {
+        handler this.getInvoices(parameters: String): Possible[Array[SRef[Invoice]]] {
             return Stripe.getInvoices(this.key, parameters, this.verbose);
         }
 

@@ -84,7 +84,7 @@
     }
 
     // Deletes the customer permanently. Stripe also cancels the customer's active subscriptions.
-    func deleteCustomer(key: String, customerId: String, verbose: Bool): SrdRef[Error] {
+    func deleteCustomer(key: String, customerId: String, verbose: Bool): SRef[Error] {
         return deleteRecord[Customer, convertToCustomer](
             key, "https://api.stripe.com/v1/customers", customerId, verbose
         );
