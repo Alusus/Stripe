@@ -10,14 +10,14 @@
 
 ```
 اشمل "مـحا"؛
-مـحا.اشمل_حزمة("Alusus/Stripe@0.4"، "سـترايب.أسس")؛
+مـحا.اشمل_حزمة("Alusus/Stripe@1.0"، "سـترايب.أسس")؛
 ```
 
 <div dir=ltr>
 
 ```
 import "Apm";
-Apm.importPackage("Alusus/Stripe@0.4");
+Apm.importPackage("Alusus/Stripe@1.0");
 ```
 
 </div>
@@ -26,7 +26,7 @@ Apm.importPackage("Alusus/Stripe@0.4");
 
 ```
 اشمل "مـحا"؛
-مـحا.اشمل_حزمة("Alusus/Stripe@0.4"، "سـترايب.أسس")؛
+مـحا.اشمل_حزمة("Alusus/Stripe@1.0"، "سـترايب.أسس")؛
 استخدم سـترايب؛
 
 // أنشئ الوكيل
@@ -60,14 +60,14 @@ Apm.importPackage("Alusus/Stripe@0.4");
 
 ```
 import "Apm";
-Apm.importPackage("Alusus/Stripe@0.4");
+Apm.importPackage("Alusus/Stripe@1.0");
 use Stripe;
 
 // Inistantiate the client.
 def client: Stripe.Client(String("my_test_key"));
 
 // Variable to hold all the balance of stripe account. 
-def balanceArray : Array[SrdRef[Balance]];
+var balanceArray : Array[SRef[Balance]];
 // Get the balance. 
 balanceArray = client.getBalance();
 
@@ -101,7 +101,7 @@ for j = 0, j < balanceArray.getLength(), j++ {
 صنف زبـون {
     عرف المعرف: نـص؛
     عرف العنوان: سـندنا[عـنوان]؛
-    عرف الرصيد: عـائم = 0؛
+    متغير الرصيد: عـائم = 0؛
     عرف معرف_المصدر_المبدئي: نـص؛
     عرف مقصر: ثـنائي؛
     عرف زمن_الإنشاء: صـحيح[64]؛
@@ -137,8 +137,8 @@ for j = 0, j < balanceArray.getLength(), j++ {
 ```
 class Customer {
     def id: String;
-    def address: SrdRef[Address];
-    def balance: Float = 0;
+    var address: SRef[Address];
+    var balance: Float = 0;
     def defaultSourceId: String;
     def delinquent: Bool;
     def created: Int[64];
@@ -160,7 +160,7 @@ class Customer {
     handler this~init(id: String, email: String, name: String, preferredLocales: Array[String]);
 
     handler this~init(
-        id: String, address: SrdRef[Address], balance: Float, created: Int[64],
+        id: String, address: SRef[Address], balance: Float, created: Int[64],
         currency: String, defaultSourceId: String, delinquent: Bool,
         description: String, email: String, invoicePrefix: String, name: String,
         nextInvoiceSequence: Int, phone: String, preferredLocales: Array[String],
@@ -215,8 +215,8 @@ class Address {
 
 ```
 صنف رصـيد {
-    عرف المبلغ: عـائم = 0؛
-    عرف العملة: نـص = "usd"؛
+    متغير المبلغ: عـائم = 0؛
+    متغير العملة: نـص = "usd"؛
     عرف المصادر: مـصفوفة[سـندنا[مـصدر]]؛
     عرف نوع_الرصيد: نـص؛
     
@@ -230,14 +230,14 @@ class Address {
 
 ```
 class Balance {
-    def amount: Float = 0;
-    def currency: String = "usd";
-    def sources: Array[SrdRef[Source]];
+    var amount: Float = 0;
+    var currency: String = "usd";
+    var sources: Array[SRef[Source]];
     def balanceType: String;
 
     handler this~init();
 
-    handler this~init(amount: Float, currency: String, sources: Array[SrdRef[Source]], balanceType: String);
+    handler this~init(amount: Float, currency: String, sources: Array[SRef[Source]], balanceType: String);
 }
 ```
 
@@ -252,7 +252,7 @@ class Balance {
 <div dir=ltr>
 
 ```
-def sources: Array[SrdRef[Source]]
+var sources: Array[SRef[Source]]
 ```
 
 </div>
@@ -282,15 +282,15 @@ def balanceType: String
 ```
 صنف عـملية_رصيد {
     عرف المعرف: نـص؛
-    عرف المبلغ: عـائم = 0؛
+    متغير المبلغ: عـائم = 0؛
     عرف زمن_التوفر: صـحيح[64]؛
     عرف الإنشاء: صـحيح؛
-    عرف العملة: نـص = "usd"؛
+    متغير العملة: نـص = "usd"؛
     عرف الوصف: نـص؛
     عرف سعر_الصرف: عـائم؛
     عرف الرسوم: عـائم؛
     عرف تفاصيل_الرسوم: مـصفوفة[نـص]؛
-    عرف المبلغ_الكلي: عـائم = 0؛
+    متغير المبلغ_الكلي: عـائم = 0؛
     عرف فئة_التبليغ: نـص؛
     عرف المصدر: نـص؛
     عرف الحالة: نـص؛
@@ -312,15 +312,15 @@ def balanceType: String
 ```
 class BalanceTransaction {
     def id: String;
-    def amount: Float = 0;
+    var amount: Float = 0;
     def availableOn: Int[64];
     def created: Int[64];
-    def currency: String = "usd";
+    var currency: String = "usd";
     def description: String;
     def exchangeRate: Float;
     def fee: Float;
     def feeDetails: Array[String];
-    def net: Float = 0;
+    var net: Float = 0;
     def reportingCategory: String;
     def source: String;
     def status: String;
@@ -358,7 +358,7 @@ def id: String
 #### المبلغ (amount)
 
 ```
-عرف المبلغ: عـائم = 0؛
+متغير المبلغ: عـائم = 0؛
 ```
 
 <div dir=ltr>
@@ -442,7 +442,7 @@ def fee: Float
 
 ```
 class BillingDetails {
-    def address: SrdRef[Address];
+    var address: SRef[Address];
     def email: String;
     def name: String;
     def phone: String;
@@ -450,7 +450,7 @@ class BillingDetails {
     handler this~init();
 
     handler this~init(
-        address: SrdRef[Address], email: String, name: String, phone: String
+        address: SRef[Address], email: String, name: String, phone: String
     );
 }
 ```
@@ -466,7 +466,7 @@ class BillingDetails {
     عرف المعرف: نـص؛
     عرف رابط_الإلغاء: نـص؛
     عرف المعرف_الفريد: نـص؛
-    عرف العملة: نـص = "usd"؛
+    متغير العملة: نـص = "usd"؛
     عرف معرف_الزبون: نـص؛
     عرف العناصر: نـص؛
     عرف النمط: نـص؛
@@ -493,7 +493,7 @@ class CheckoutSession {
     def id: String;
     def cancelUrl: String;
     def uniqeId: String;
-    def currency: String = "usd";
+    var currency: String = "usd";
     def customerId: String;
     def lineItems: String;
     def mode: String;
@@ -604,7 +604,7 @@ def amountTotal: String
     عرف المعرف: نـص؛
     عرف تفاصيل_الفوترة: سـندنا[تـفاصيل_فوترة]؛
     عرف تاريخ_الإنشاء: صـحيح[64]؛
-    عرف العملة: نـص = "usd"؛
+    متغير العملة: نـص = "usd"؛
     عرف معرف_الزبون: نـص؛
     عرف سنة_انقضاء_الصلاحية: صـحيح؛
     عرف شهر_انقضاء_الصلاحية: صـحيح؛
@@ -625,9 +625,9 @@ def amountTotal: String
 ```
 class PaymentMethod {
     def id: String;
-    def billingDetails: SrdRef[BillingDetails];
+    var billingDetails: SRef[BillingDetails];
     def created: Int[64];
-    def currency: String = "usd";
+    var currency: String = "usd";
     def customerId: String;
     def expYear: Int;
     def expMonth: Int;
@@ -637,7 +637,7 @@ class PaymentMethod {
     handler this~init();
 
     handler this~init(
-        id: String, billingDetails: SrdRef[BillingDetails], created: Int[64], expYear: Int, expMonth: Int,
+        id: String, billingDetails: SRef[BillingDetails], created: Int[64], expYear: Int, expMonth: Int,
         currency: String, last4: String, type: String
     );
 }
@@ -651,8 +651,8 @@ class PaymentMethod {
 
 ```
 صنف مـصدر {
-    عرف المبلغ: عـائم = 0؛
-    عرف النوع: نـص = "card"؛
+    متغير المبلغ: عـائم = 0؛
+    متغير النوع: نـص = "card"؛
     
     عملية هذا~هيئ()؛
     
@@ -664,8 +664,8 @@ class PaymentMethod {
 
 ```
 class Source {
-    def amount: Float = 0;
-    def sourceType: String = "card"; // "card" or "bank_account"
+    var amount: Float = 0;
+    var sourceType: String = "card"; // "card" or "bank_account"
 
     handler this~init();
 
@@ -683,28 +683,28 @@ class Source {
 صنف اشـتراك {
     عرف المعرف: نـص؛
     عرف معرف_التطبيق: نـص؛
-    عرف ضريبة_تلقائية: ثنائي؛
+    متغير ضريبة_تلقائية: ثـنائي؛
     عرف زمن_بدء_دورة_الفاتورة: صـحيح[64]؛
     عرف زمن_الإنشاء: صـحيح[64]؛
     عرف زمن_البدء: صـحيح[64]؛
     عرف زمن_بدء_الفترة_الحالية: صـحيح[64]؛
     عرف زمن_انتهاء_الفترة_الحالية: صـحيح[64]؛
-    عرف الإلغاء_عند_انتهاء_الاشتراك: ثنائي؛
+    متغير الإلغاء_عند_انتهاء_الاشتراك: ثـنائي؛
     عرف الوصف: نـص؛
     عرف الحالة: نـص؛
     عرف زمن_انتهاء_الفترة_التجريبية: صـحيح[64]؛
     عرف العملة: نـص؛
     عرف معرف_الزبون: نـص؛
     عرف طريقة_الجمع: نـص؛
-    عرف بيانات_وصفية: تـطبيق[نـص، نـص]؛
+    متغير بيانات_وصفية: مـعجم[نـص، نـص]؛
     
     عملية هذا~هيئ()؛
     
     عملية هذا~هيئ(
-        المعرف: نـص، ضريبة_تلقائية: ثنائي، زمن_بدء_دورة_الفاتورة: صـحيح[64]، زمن_الإنشاء: صـحيح[64]، طريقة_الجمع: نـص،
-        زمن_البدء: صـحيح[64]، الألغاء_عند_انتهاء_الاشتراك: ثنائي، زمن_انتهاء_الفترة_الحالية: صـحيح[64]،
+        المعرف: نـص، ضريبة_تلقائية: ثـنائي، زمن_بدء_دورة_الفاتورة: صـحيح[64]، زمن_الإنشاء: صـحيح[64]، طريقة_الجمع: نـص،
+        زمن_البدء: صـحيح[64]، الألغاء_عند_انتهاء_الاشتراك: ثـنائي، زمن_انتهاء_الفترة_الحالية: صـحيح[64]،
          زمن_بدء_الفترة_الحالية: صـحيح[64]، الوصف: نـص، الحالة: نـص، زمن_انتهاء_الفترة_التجريبية: صـحيح[64]،
-          معرف_الزبون: نـص، العملة: نـص، بيانات_وصفية: تـطبيق[نـص، نـص]
+          معرف_الزبون: نـص، العملة: نـص، بيانات_وصفية: مـعجم[نـص، نـص]
     )؛
 }
 ```
@@ -725,7 +725,7 @@ class Subscription {
     def description: String;
     def status: String;
     def trialEnd: Int[64];
-    def currency: String = "usd";
+    var currency: String = "usd";
     def customerId: String;
     def collectionMethod: String;
     def metadata: Map[String, String];
@@ -794,7 +794,7 @@ def startDate: Int[64];
 #### الإلغاء_عند_انتهاء_الاشتراك (cancelAtPeriodEnd)
 
 ```
-عرف الإلغاء_عند_انتهاء_الاشتراك: ثنائي؛
+متغير الإلغاء_عند_انتهاء_الاشتراك: ثـنائي؛
 ```
 
 <div dir=ltr>
@@ -943,7 +943,7 @@ class PromotionCode {
     def active: Bool;
     def code: String;
     def livemode: Bool;
-    def coupon: SrdRef[Coupon];
+    var coupon: SRef[Coupon];
 
     handler this~init() {}
 
@@ -952,7 +952,7 @@ class PromotionCode {
         active: Bool,
         code: String,
         livemode: Bool,
-        coupon: SrdRef[Coupon]
+        coupon: SRef[Coupon]
     );
 }
 ```
@@ -990,9 +990,9 @@ handler this~init(k: String);
 <div dir=ltr>
 
 ```
-handler this.getCustomers(): Possible[Array[SrdRef[Customer]]];
-handler this.getCustomers(limit: Int): Possible[Array[SrdRef[Customer]]];
-handler this.getCustomers(limit: Int, startId: String): Possible[Array[SrdRef[Customer]]];
+handler this.getCustomers(): Possible[Array[SRef[Customer]]];
+handler this.getCustomers(limit: Int): Possible[Array[SRef[Customer]]];
+handler this.getCustomers(limit: Int, startId: String): Possible[Array[SRef[Customer]]];
 ```
 
 </div>
@@ -1011,7 +1011,7 @@ handler this.getCustomers(limit: Int, startId: String): Possible[Array[SrdRef[Cu
 <div dir=ltr>
 
 ```
-handler this.getCustomer(id: String): Possible[SrdRef[Customer]];
+handler this.getCustomer(id: String): Possible[SRef[Customer]];
 ```
 
 </div>
@@ -1061,7 +1061,7 @@ handler this.doesCustomerHaveDefaultPaymentMethod(customerId: String): Bool;
 <div dir=ltr>
 
 ```
-handler this.addCustomerDefaultPaymentMethod(customerId: String, paymentMethodId: String): SrdRef[Error];
+handler this.addCustomerDefaultPaymentMethod(customerId: String, paymentMethodId: String): SRef[Error];
 ```
 
 </div>
@@ -1077,7 +1077,7 @@ handler this.addCustomerDefaultPaymentMethod(customerId: String, paymentMethodId
 <div dir=ltr>
 
 ```
-handler this.getBalance(): Possible[Array[SrdRef[Balance]]];
+handler this.getBalance(): Possible[Array[SRef[Balance]]];
 ```
 
 </div>
@@ -1095,9 +1095,9 @@ handler this.getBalance(): Possible[Array[SrdRef[Balance]]];
 <div dir=ltr>
 
 ```
-handler this.getBalanceTranasactions(): Possible[Array[SrdRef[BalanceTranasaction]]];
-handler this.getBalanceTranasactions(limit: Int): Possible[Array[SrdRef[BalanceTranasaction]]];
-handler this.getBalanceTranasactions(limit: Int, startId: String): Possible[Array[SrdRef[BalanceTranasaction]]];
+handler this.getBalanceTranasactions(): Possible[Array[SRef[BalanceTranasaction]]];
+handler this.getBalanceTranasactions(limit: Int): Possible[Array[SRef[BalanceTranasaction]]];
+handler this.getBalanceTranasactions(limit: Int, startId: String): Possible[Array[SRef[BalanceTranasaction]]];
 ```
 
 </div>
@@ -1116,7 +1116,7 @@ handler this.getBalanceTranasactions(limit: Int, startId: String): Possible[Arra
 <div dir=ltr>
 
 ```
-handler this.getBalanceTranasaction(id: String): Possible[SrdRef[BalanceTranasaction]];
+handler this.getBalanceTranasaction(id: String): Possible[SRef[BalanceTranasaction]];
 ```
 
 </div>
@@ -1134,9 +1134,9 @@ handler this.getBalanceTranasaction(id: String): Possible[SrdRef[BalanceTranasac
 <div dir=ltr>
 
 ```
-handler this.getCheckoutSessions(): Possible[Array[SrdRef[CheckoutSession]]];
-handler this.getCheckoutSessions(limit: Int): Possible[Array[SrdRef[CheckoutSession]]];
-handler this.getCheckoutSessions(limit: Int, startId: String): Possible[Array[SrdRef[CheckoutSession]]];
+handler this.getCheckoutSessions(): Possible[Array[SRef[CheckoutSession]]];
+handler this.getCheckoutSessions(limit: Int): Possible[Array[SRef[CheckoutSession]]];
+handler this.getCheckoutSessions(limit: Int, startId: String): Possible[Array[SRef[CheckoutSession]]];
 ```
 
 </div>
@@ -1155,7 +1155,7 @@ handler this.getCheckoutSessions(limit: Int, startId: String): Possible[Array[Sr
 <div dir=ltr>
 
 ```
-handler this.getCheckoutSession(sessionId: String): Possible[SrdRef[CheckoutSession]]
+handler this.getCheckoutSession(sessionId: String): Possible[SRef[CheckoutSession]]
 ```
 
 </div>
@@ -1167,11 +1167,11 @@ handler this.getCheckoutSession(sessionId: String): Possible[SrdRef[CheckoutSess
 ```
 عملية هذا.أنشئ_جلسة_إتمام_شراء(معطيات: نـص): لـا_مضمون[نـص]
 عملية هذا.أنشئ_جلسة_إتمام_شراء(
-    العناصر: تـطبيق[نـص، صـحيح]،
+    العناصر: مـعجم[نـص، صـحيح]،
     رابط_النجاح: مـؤشر_محارف
 ): لـا_مضمون[نـص]؛
 عملية هذا.أنشئ_جلسة_إتمام_شراء(
-    العناصر: تـطبيق[نـص، صـحيح]،
+    العناصر: مـعجم[نـص، صـحيح]،
     معرف_الزبون: نـص،
     رابط_النجاح: مـؤشر_محارف
 ): لـا_مضمون[نـص]؛
@@ -1204,8 +1204,8 @@ handler this.createCheckoutSession(items: Map[String, Int], customerId: String, 
 <div dir=ltr>
 
 ```
-handler this.getSubscriptions(): Possible[Array[SrdRef[Subscription]]];
-handler this.getSubscriptions(filterQuery: String): Possible[Array[SrdRef[Subscription]]];
+handler this.getSubscriptions(): Possible[Array[SRef[Subscription]]];
+handler this.getSubscriptions(filterQuery: String): Possible[Array[SRef[Subscription]]];
 ```
 
 </div>
@@ -1223,7 +1223,7 @@ handler this.getSubscriptions(filterQuery: String): Possible[Array[SrdRef[Subscr
 <div dir=ltr>
 
 ```
-handler this.getSubscription(sessionId: String): Possible[SrdRef[Subscription]];
+handler this.getSubscription(sessionId: String): Possible[SRef[Subscription]];
 ```
 
 </div>
@@ -1235,7 +1235,7 @@ handler this.getSubscription(sessionId: String): Possible[SrdRef[Subscription]];
 ```
 عملية هذا.أنشئ_اشتراكا(معطيات: نـص): لـا_مضمون[نـص]؛
 عملية هذا.أنشئ_اشتراكا(
-    العناصر: تـطبيق[نـص، صـحيح]،
+    العناصر: مـعجم[نـص، صـحيح]،
     معرف_الزبون: نص
 ): لـا_مضمون[نـص]؛
 ```
@@ -1282,7 +1282,7 @@ handler this.updateSubscription(subscriptionId: String, parameters: String): Pos
 <div dir=ltr>
 
 ```
-handler this.cancelSubscription(subscriptionId: String): SrdRef[Error];
+handler this.cancelSubscription(subscriptionId: String): SRef[Error];
 ```
 
 </div>
@@ -1323,7 +1323,7 @@ handler this.createBillingPortalSession(customerId: CharsPtr, returnUrl: CharsPt
 <div dir=ltr>
 
 ```
-handler this.getPaymentMethods(customerId: String): Possible[Array[SrdRef[PaymentMethod]]];
+handler this.getPaymentMethods(customerId: String): Possible[Array[SRef[PaymentMethod]]];
 ```
 
 </div>
@@ -1339,7 +1339,7 @@ handler this.getPaymentMethods(customerId: String): Possible[Array[SrdRef[Paymen
 <div dir=ltr>
 
 ```
-handler this.getPaymentMethod(paymentMethodId: String): Possible[SrdRef[PaymentMethod]];
+handler this.getPaymentMethod(paymentMethodId: String): Possible[SRef[PaymentMethod]];
 ```
 
 </div>
@@ -1355,7 +1355,7 @@ handler this.getPaymentMethod(paymentMethodId: String): Possible[SrdRef[PaymentM
 <div dir=ltr>
 
 ```
-handler this.getPromotionCodes(code: String): Possible[Array[SrdRef[PromotionCode]]];
+handler this.getPromotionCodes(code: String): Possible[Array[SRef[PromotionCode]]];
 ```
 
 </div>

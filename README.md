@@ -10,21 +10,21 @@ We can install this library using the following statements:
 
 ```
 import "Apm";
-Apm.importPackage("Alusus/Stripe@0.4");
+Apm.importPackage("Alusus/Stripe@1.0");
 ```
 
 ## Example
 
 ```
 import "Apm";
-Apm.importPackage("Alusus/Stripe@0.4");
+Apm.importPackage("Alusus/Stripe@1.0");
 use Stripe;
 
 // Inistantiate the client.
 def client: Stripe.Client(String("my_test_key"));
 
 // Variable to hold all the balance of stripe account. 
-def balanceArray : Array[SrdRef[Balance]];
+var balanceArray : Array[SRef[Balance]];
 // Get the balance. 
 balanceArray = client.getBalance();
 
@@ -55,8 +55,8 @@ This class holds the properties of a customer from Stripe API.
 ```
 class Customer {
     def id: String;
-    def address: SrdRef[Address];
-    def balance: Float = 0;
+    var address: SRef[Address];
+    var balance: Float = 0;
     def defaultSourceId: String;
     def delinquent: Bool;
     def created: Int[64];
@@ -78,7 +78,7 @@ class Customer {
     handler this~init(id: String, email: String, name: String, preferredLocales: Array[String]);
 
     handler this~init(
-        id: String, address: SrdRef[Address], balance: Float, created: Int[64],
+        id: String, address: SRef[Address], balance: Float, created: Int[64],
         currency: String, defaultSourceId: String, delinquent: Bool,
         description: String, email: String, invoicePrefix: String, name: String,
         nextInvoiceSequence: Int, phone: String, preferredLocales: Array[String],
@@ -112,22 +112,22 @@ This class holds the details of a balance object from Stripe API.
 
 ```
 class Balance {
-    def amount: Float = 0;
-    def currency: String = "usd";
-    def sources: Array[SrdRef[Source]];
+    var amount: Float = 0;
+    var currency: String = "usd";
+    var sources: Array[SRef[Source]];
     def balanceType: String;
 
     handler this~init() {
     }
 
-    handler this~init(amount: Float, currency: String, sources: Array[SrdRef[Source]], balanceType: String);
+    handler this~init(amount: Float, currency: String, sources: Array[SRef[Source]], balanceType: String);
 }
 ```
 
 #### sources
 
 ```
-def sources: Array[SrdRef[Source]]
+var sources: Array[SRef[Source]]
 ```
 The sources of the balance (bank_account, card).
 
@@ -145,15 +145,15 @@ This class holds the properties of a balance transaction object from Stripe API.
 ```
 class BalanceTransaction {
     def id: String;
-    def amount: Float = 0;
+    var amount: Float = 0;
     def availableOn: Int[64];
     def created: Int[64];
-    def currency: String = "usd";
+    var currency: String = "usd";
     def description: String;
     def exchangeRate: Float;
     def fee: Float;
     def feeDetails: Array[String];
-    def net: Float = 0;
+    var net: Float = 0;
     def reportingCategory: String;
     def source: String;
     def status: String;
@@ -211,7 +211,7 @@ Carries billing details for a customer.
 
 ```
 class BillingDetails {
-    def address: SrdRef[Address];
+    var address: SRef[Address];
     def email: String;
     def name: String;
     def phone: String;
@@ -219,7 +219,7 @@ class BillingDetails {
     handler this~init();
 
     handler this~init(
-        address: SrdRef[Address], email: String, name: String, phone: String
+        address: SRef[Address], email: String, name: String, phone: String
     );
 }
 ```
@@ -233,7 +233,7 @@ class CheckoutSession {
     def id: String;
     def cancelUrl: String;
     def uniqeId: String;
-    def currency: String = "usd";
+    var currency: String = "usd";
     def customerId: String;
     def lineItems: String;
     def mode: String;
@@ -295,9 +295,9 @@ Carries information of a single payment method.
 ```
 class PaymentMethod {
     def id: String;
-    def billingDetails: SrdRef[BillingDetails];
+    var billingDetails: SRef[BillingDetails];
     def created: Int[64];
-    def currency: String = "usd";
+    var currency: String = "usd";
     def customerId: String;
     def expYear: Int;
     def expMonth: Int;
@@ -307,7 +307,7 @@ class PaymentMethod {
     handler this~init();
 
     handler this~init(
-        id: String, billingDetails: SrdRef[BillingDetails], created: Int[64], expYear: Int, expMonth: Int,
+        id: String, billingDetails: SRef[BillingDetails], created: Int[64], expYear: Int, expMonth: Int,
         currency: String, last4: String, type: String
     );
 }
@@ -319,8 +319,8 @@ Holds the info of a single source contributing to a balance.
 
 ```
 class Source {
-    def amount: Float = 0;
-    def sourceType: String = "card"; // "card" or "bank_account"
+    var amount: Float = 0;
+    var sourceType: String = "card"; // "card" or "bank_account"
 
     handler this~init();
 
@@ -346,7 +346,7 @@ class Subscription {
     def description: String;
     def status: String;
     def trialEnd: Int[64];
-    def currency: String = "usd";
+    var currency: String = "usd";
     def customerId: String;
     def collectionMethod: String;
     def metadata: Map[String, String];
@@ -438,7 +438,7 @@ class PromotionCode {
     def active: Bool;
     def code: String;
     def livemode: Bool;
-    def coupon: SrdRef[Coupon];
+    var coupon: SRef[Coupon];
 
     handler this~init() {}
 
@@ -447,7 +447,7 @@ class PromotionCode {
         active: Bool,
         code: String,
         livemode: Bool,
-        coupon: SrdRef[Coupon]
+        coupon: SRef[Coupon]
     );
 }
 ```
@@ -466,9 +466,9 @@ Initialize the client with a Stripe API key.
 #### getCustomers
 
 ```
-handler this.getCustomers(): Possible[Array[SrdRef[Customer]]]
-handler this.getCustomers(limit: Int): Possible[Array[SrdRef[Customer]]]
-handler this.getCustomers(limit: Int, startId: String): Possible[Array[SrdRef[Customer]]]
+handler this.getCustomers(): Possible[Array[SRef[Customer]]]
+handler this.getCustomers(limit: Int): Possible[Array[SRef[Customer]]]
+handler this.getCustomers(limit: Int, startId: String): Possible[Array[SRef[Customer]]]
 ```
 Returns all customers.
 
@@ -478,7 +478,7 @@ Returns all customers.
 #### getCustomer
 
 ```
-handler this.getCustomer(id: String): Possible[SrdRef[Customer]]
+handler this.getCustomer(id: String): Possible[SRef[Customer]]
 ```
 Returns a specific customer by its ID.
 
@@ -501,23 +501,23 @@ Returns 1 if the customer with the given ID has a default payment method.
 #### addCustomerDefaultPaymentMethod
 
 ```
-handler this.addCustomerDefaultPaymentMethod(customerId: String, paymentMethodId: String): SrdRef[Error]
+handler this.addCustomerDefaultPaymentMethod(customerId: String, paymentMethodId: String): SRef[Error]
 ```
 Assigns the payment method with the given ID as the customer's default payment method. Returns 1 on success.
 
 #### getBalance
 
 ```
-handler this.getBalance(): Possible[Array[SrdRef[Balance]]]
+handler this.getBalance(): Possible[Array[SRef[Balance]]]
 ```
 Returns the balance of all the accounts owned by the API key.
 
 #### getBalanceTranasactions
 
 ```
-handler this.getBalanceTranasactions(): Possible[Array[SrdRef[BalanceTranasaction]]]
-handler this.getBalanceTranasactions(limit: Int): Possible[Array[SrdRef[BalanceTranasaction]]]
-handler this.getBalanceTranasactions(limit: Int, startId: String): Possible[Array[SrdRef[BalanceTranasaction]]]
+handler this.getBalanceTranasactions(): Possible[Array[SRef[BalanceTranasaction]]]
+handler this.getBalanceTranasactions(limit: Int): Possible[Array[SRef[BalanceTranasaction]]]
+handler this.getBalanceTranasactions(limit: Int, startId: String): Possible[Array[SRef[BalanceTranasaction]]]
 ```
 Returns a list of transactions that have contributed to the Stripe account balance (e.g., charges, transfers, and so forth).
 
@@ -527,16 +527,16 @@ Returns a list of transactions that have contributed to the Stripe account balan
 #### getBalanceTranasaction
 
 ```
-handler this.getBalanceTranasaction(id: String): Possible[SrdRef[BalanceTranasaction]]
+handler this.getBalanceTranasaction(id: String): Possible[SRef[BalanceTranasaction]]
 ```
 Retrieves the balance transaction with the given ID.
 
 #### getCheckoutSessions
 
 ```
-handler this.getCheckoutSessions(): Possible[Array[SrdRef[CheckoutSession]]]
-handler this.getCheckoutSessions(limit: Int): Possible[Array[SrdRef[CheckoutSession]]]
-handler this.getCheckoutSessions(limit: Int, startId: String): Possible[Array[SrdRef[CheckoutSession]]]
+handler this.getCheckoutSessions(): Possible[Array[SRef[CheckoutSession]]]
+handler this.getCheckoutSessions(limit: Int): Possible[Array[SRef[CheckoutSession]]]
+handler this.getCheckoutSessions(limit: Int, startId: String): Possible[Array[SRef[CheckoutSession]]]
 ```
 Returns a list of Checkout Sessions.
 
@@ -546,7 +546,7 @@ Returns a list of Checkout Sessions.
 #### getCheckoutSession
 
 ```
-handler this.getCheckoutSession(sessionId: String): Possible[SrdRef[CheckoutSession]]
+handler this.getCheckoutSession(sessionId: String): Possible[SRef[CheckoutSession]]
 ```
 Gets a specific checkout session by its ID.
 
@@ -567,8 +567,8 @@ Creates a checkout session. Returns CheckoutSession id. The first version takes 
 #### getSubscriptions
 
 ```
-handler this.getSubscriptions(): Possible[Array[SrdRef[Subscription]]]
-handler this.getSubscriptions(filterQuery: String): Possible[Array[SrdRef[Subscription]]]
+handler this.getSubscriptions(): Possible[Array[SRef[Subscription]]]
+handler this.getSubscriptions(filterQuery: String): Possible[Array[SRef[Subscription]]]
 ```
 Returns the list of subscriptions.
 
@@ -577,7 +577,7 @@ Returns the list of subscriptions.
 #### getSubscription
 
 ```
-handler this.getSubscription(subscriptionId: String): Possible[SrdRef[Subscription]]
+handler this.getSubscription(subscriptionId: String): Possible[SRef[Subscription]]
 ```
 Gets a specific subscription by its ID.
 
@@ -605,7 +605,7 @@ Updates the subscription having the given ID.
 #### cancelSubscription
 
 ```
-handler this.cancelSubscription(subscriptionId: String): SrdRef[Error]
+handler this.cancelSubscription(subscriptionId: String): SRef[Error]
 ```
 Cancels the subscription having the given ID.
 
@@ -624,21 +624,21 @@ Creates a billing portal session. Returns customer account url. The first versio
 #### getPaymentMethods
 
 ```
-handler this.getPaymentMethods(customerId: String): Possible[Array[SrdRef[PaymentMethod]]]
+handler this.getPaymentMethods(customerId: String): Possible[Array[SRef[PaymentMethod]]]
 ```
 Returns the payment methods of the customer with the given ID.
 
 #### getPaymentMethod
 
 ```
-handler this.getPaymentMethod(paymentMethodId: String): Possible[SrdRef[PaymentMethod]]
+handler this.getPaymentMethod(paymentMethodId: String): Possible[SRef[PaymentMethod]]
 ```
 Returns the payment method having the given ID.
 
 #### getPromotionCodes
 
 ```
-handler this.getPromotionCodes(code: String): Possible[Array[SrdRef[PromotionCode]]]
+handler this.getPromotionCodes(code: String): Possible[Array[SRef[PromotionCode]]]
 ```
 Gets the promotion codes matching the provided code.
 

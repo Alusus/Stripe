@@ -20,15 +20,15 @@
 @merge module Stripe {
     class BalanceTransaction {
         def id: String;
-        def amount: Float = 0;
+        var amount: Float = 0;
         def availableOn: Int[64];
         def created: Int[64];
-        def currency: String = "usd";
+        var currency: String = "usd";
         def description: String;
         def exchangeRate: Float;
         def fee: Float;
         def feeDetails: Array[String];
-        def net: Float = 0;
+        var net: Float = 0;
         def reportingCategory: String;
         def source: String;
         def status: String;

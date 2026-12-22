@@ -17,206 +17,206 @@
 
 اشمل "Stripe"؛
 
-عرف سـترايب: لقب Stripe؛
+ترجمة ar سـترايب: Stripe؛
 @دمج وحدة سـترايب {
-    عرف عـنوان: لقب Address؛
+    ترجمة ar عـنوان: Address؛
     @دمج صنف عـنوان {
-        عرف المدينة: لقب city؛
-        عرف الدولة: لقب country؛
-        عرف السطر1: لقب line1؛
-        عرف السطر2: لقب line2؛
-        عرف الرمز_البريدي: لقب postalCode؛
-        عرف الولاية: لقب state؛
+        ترجمة ar المدينة: city؛
+        ترجمة ar الدولة: country؛
+        ترجمة ar السطر1: line1؛
+        ترجمة ar السطر2: line2؛
+        ترجمة ar الرمز_البريدي: postalCode؛
+        ترجمة ar الولاية: state؛
     }
 
-    عرف رصـيد: لقب Balance؛
+    ترجمة ar رصـيد: Balance؛
     @دمج صنف رصـيد {
-        عرف المبلغ: لقب amount؛
-        عرف العملة: لقب currency؛
-        عرف المصادر: لقب sources؛
-        عرف نوع_الرصيد: لقب balanceType؛
+        ترجمة ar المبلغ: amount؛
+        ترجمة ar العملة: currency؛
+        ترجمة ar المصادر: sources؛
+        ترجمة ar نوع_الرصيد: balanceType؛
     }
 
-    عرف عـملية_رصيد: لقب BalanceTransaction؛
+    ترجمة ar عـملية_رصيد: BalanceTransaction؛
     @دمج صنف عـملية_رصيد {
-        عرف المعرف: لقب id؛
-        عرف المبلغ: لقب amount؛
-        عرف زمن_التوفر: لقب availableOn؛
-        عرف زمن_الإنشاء: لقب created؛
-        عرف العملة: لقب currency؛
-        عرف الوصف: لقب description؛
-        عرف سعر_الصرف: لقب exchangeRate؛
-        عرف الرسوم: لقب fee؛
-        عرف تفاصيل_الرسوم: لقب feeDetails؛
-        عرف المبلغ_الكلي: لقب net؛
-        عرف فئة_التبليغ: لقب reportingCategory؛
-        عرف المصدر: لقب source؛
-        عرف الحالة: لقب status؛
-        عرف نوع_المصدر: لقب sourceType؛
+        ترجمة ar المعرف: id؛
+        ترجمة ar المبلغ: amount؛
+        ترجمة ar زمن_التوفر: availableOn؛
+        ترجمة ar زمن_الإنشاء: created؛
+        ترجمة ar العملة: currency؛
+        ترجمة ar الوصف: description؛
+        ترجمة ar سعر_الصرف: exchangeRate؛
+        ترجمة ar الرسوم: fee؛
+        ترجمة ar تفاصيل_الرسوم: feeDetails؛
+        ترجمة ar المبلغ_الكلي: net؛
+        ترجمة ar فئة_التبليغ: reportingCategory؛
+        ترجمة ar المصدر: source؛
+        ترجمة ar الحالة: status؛
+        ترجمة ar نوع_المصدر: sourceType؛
     }
 
-    عرف تـفاصيل_فوترة: لقب BillingDetails؛
+    ترجمة ar تـفاصيل_فوترة: BillingDetails؛
     @دمج صنف تـفاصيل_فوترة {
-        عرف العنوان: لقب address؛
-        عرف البريد_الإلكتروني: لقب email؛
-        عرف الاسم: لقب name؛
-        عرف رقم_الهاتف: لقب phone؛
+        ترجمة ar العنوان: address؛
+        ترجمة ar البريد_الإلكتروني: email؛
+        ترجمة ar الاسم: name؛
+        ترجمة ar رقم_الهاتف: phone؛
     }
 
-    عرف جـلسة_شراء: لقب CheckoutSession؛
+    ترجمة ar جـلسة_شراء: CheckoutSession؛
     @دمج صنف جـلسة_شراء {
-        عرف المعرف: لقب id؛
-        عرف رابط_الإلغاء: لقب cancelUrl؛
-        عرف المعرف_الفريد: لقب uniqeId؛
-        عرف العملة: لقب currency؛
-        عرف معرف_الزبون: لقب customerId؛
-        عرف العناصر: لقب lineItems؛
-        عرف النمط: لقب mode؛
-        عرف حالة_الدفع: لقب paymentStatus؛
-        عرف الحالة: لقب status؛
-        عرف رابط_النجاح: لقب successUrl؛
-        عرف الرابط: لقب url؛
-        عرف المبلغ_الكلي: لقب amountTotal؛
+        ترجمة ar المعرف: id؛
+        ترجمة ar رابط_الإلغاء: cancelUrl؛
+        ترجمة ar المعرف_الفريد: uniqeId؛
+        ترجمة ar العملة: currency؛
+        ترجمة ar معرف_الزبون: customerId؛
+        ترجمة ar العناصر: lineItems؛
+        ترجمة ar النمط: mode؛
+        ترجمة ar حالة_الدفع: paymentStatus؛
+        ترجمة ar الحالة: status؛
+        ترجمة ar رابط_النجاح: successUrl؛
+        ترجمة ar الرابط: url؛
+        ترجمة ar المبلغ_الكلي: amountTotal؛
     }
 
-    عرف زبـون: لقب Customer؛
+    ترجمة ar زبـون: Customer؛
     @دمج صنف زبـون {
-        عرف المعرف: لقب id؛
-        عرف العنوان: لقب address؛
-        عرف الرصيد: لقب balance؛
-        عرف معرف_المصدر_المبدئي: لقب defaultSourceId؛
-        عرف مقصر: لقب delinquent؛
-        عرف زمن_الإنشاء: لقب created؛
-        عرف البريد_الإلكتروني: لقب email؛
-        عرف بادئة_الفاتورة: لقب invoicePrefix؛
-        عرف النسق_المفضلة: لقب preferredLocales؛
-        عرف الاسم: لقب name؛
-        عرف رقم_الهاتف: لقب phone؛
-        عرف الشحن: لقب shipping؛
-        عرف معفي_من_الضريبة: لقب taxExempt؛
-        عرف ساعة_اختبار: لقب testClock؛
-        عرف تسلسل_الفاتورة_التالي: لقب nextInvoiceSequence؛
-        عرف العملة: لقب currency؛
-        عرف الوصف: لقب description؛
-        عرف طريقة_الدفع_المبدئية: لقب defaultPaymentMethod؛
+        ترجمة ar المعرف: id؛
+        ترجمة ar العنوان: address؛
+        ترجمة ar الرصيد: balance؛
+        ترجمة ar معرف_المصدر_المبدئي: defaultSourceId؛
+        ترجمة ar مقصر: delinquent؛
+        ترجمة ar زمن_الإنشاء: created؛
+        ترجمة ar البريد_الإلكتروني: email؛
+        ترجمة ar بادئة_الفاتورة: invoicePrefix؛
+        ترجمة ar النسق_المفضلة: preferredLocales؛
+        ترجمة ar الاسم: name؛
+        ترجمة ar رقم_الهاتف: phone؛
+        ترجمة ar الشحن: shipping؛
+        ترجمة ar معفي_من_الضريبة: taxExempt؛
+        ترجمة ar ساعة_اختبار: testClock؛
+        ترجمة ar تسلسل_الفاتورة_التالي: nextInvoiceSequence؛
+        ترجمة ar العملة: currency؛
+        ترجمة ar الوصف: description؛
+        ترجمة ar طريقة_الدفع_المبدئية: defaultPaymentMethod؛
     }
 
-    عرف طـريقة_دفع: لقب PaymentMethod؛
+    ترجمة ar طـريقة_دفع: PaymentMethod؛
     @دمج صنف طـريقة_دفع {
-        عرف المعرف: لقب id؛
-        عرف تفاصيل_الفوترة: لقب billingDetails؛
-        عرف تاريخ_الإنشاء: لقب created؛
-        عرف العملة: لقب currency؛
-        عرف معرف_الزبون: لقب customerId؛
-        عرف سنة_انقضاء_الصلاحية: لقب expYear؛
-        عرف شهر_انقضاء_الصلاحية: لقب expMonth؛
-        عرف آخر4: لقب last4؛
-        عرف النوع: لقب type؛
+        ترجمة ar المعرف: id؛
+        ترجمة ar تفاصيل_الفوترة: billingDetails؛
+        ترجمة ar تاريخ_الإنشاء: created؛
+        ترجمة ar العملة: currency؛
+        ترجمة ar معرف_الزبون: customerId؛
+        ترجمة ar سنة_انقضاء_الصلاحية: expYear؛
+        ترجمة ar شهر_انقضاء_الصلاحية: expMonth؛
+        ترجمة ar آخر4: last4؛
+        ترجمة ar النوع: type؛
     }
 
-    عرف مـصدر: لقب Source؛
+    ترجمة ar مـصدر: Source؛
     @دمج صنف مـصدر {
-        عرف المبلغ: لقب amount؛
-        عرف النوع: لقب sourceType؛
+        ترجمة ar المبلغ: amount؛
+        ترجمة ar النوع: sourceType؛
     }
 
-    عرف اشـتراك: لقب Subscription؛
+    ترجمة ar اشـتراك: Subscription؛
     @دمج صنف اشـتراك {
-        عرف المعرف: لقب id؛
-        عرف معرف_التطبيق: لقب application؛
-        عرف ضريبة_تلقائية: لقب automaticTax؛
-        عرف زمن_بدء_دورة_الفاتورة: لقب billingCycleAnchor؛
-        عرف زمن_الإنشاء: لقب created؛
-        عرف زمن_البدء: لقب startDate؛
-        عرف الإلغاء_عند_انتهاء_الاشتراك: لقب cancelAtPeriodEnd؛
-        عرف زمن_بدء_الفترة_الحالية: لقب currentPeriodStart؛
-        عرف زمن_انتهاء_الفترة_الحالية: لقب currentPeriodEnd؛
-        عرف الوصف: لقب description؛
-        عرف الحالة: لقب status؛
-        عرف زمن_انتهاء_الفترة_التجريبية: لقب trialEnd؛
-        عرف العملة: لقب currency؛
-        عرف معرف_الزبون: لقب customerId؛
-        عرف طريقة_الجمع: لقب collectionMethod؛
-        عرف بيانات_وصفية: لقب metadata؛
+        ترجمة ar المعرف: id؛
+        ترجمة ar معرف_التطبيق: application؛
+        ترجمة ar ضريبة_تلقائية: automaticTax؛
+        ترجمة ar زمن_بدء_دورة_الفاتورة: billingCycleAnchor؛
+        ترجمة ar زمن_الإنشاء: created؛
+        ترجمة ar زمن_البدء: startDate؛
+        ترجمة ar الإلغاء_عند_انتهاء_الاشتراك: cancelAtPeriodEnd؛
+        ترجمة ar زمن_بدء_الفترة_الحالية: currentPeriodStart؛
+        ترجمة ar زمن_انتهاء_الفترة_الحالية: currentPeriodEnd؛
+        ترجمة ar الوصف: description؛
+        ترجمة ar الحالة: status؛
+        ترجمة ar زمن_انتهاء_الفترة_التجريبية: trialEnd؛
+        ترجمة ar العملة: currency؛
+        ترجمة ar معرف_الزبون: customerId؛
+        ترجمة ar طريقة_الجمع: collectionMethod؛
+        ترجمة ar بيانات_وصفية: metadata؛
     }
 
-    عرف قـسيمة: لقب Coupon؛
+    ترجمة ar قـسيمة: Coupon؛
     @دمج صنف قـسيمة {
-        عرف المعرف: لقب id؛
-        عرف الاسم: لقب name؛
-        عرف المدة: لقب duration؛
-        عرف المدة_بالأشهر: لقب durationInMonths؛
-        عرف قيمة_التخفيض: لقب amountOff؛
-        عرف نسبة_التخفيض: لقب percentOff؛
-        عرف العملة: لقب currency؛
+        ترجمة ar المعرف: id؛
+        ترجمة ar الاسم: name؛
+        ترجمة ar المدة: duration؛
+        ترجمة ar المدة_بالأشهر: durationInMonths؛
+        ترجمة ar قيمة_التخفيض: amountOff؛
+        ترجمة ar نسبة_التخفيض: percentOff؛
+        ترجمة ar العملة: currency؛
     }
 
-    عرف رمـز_ترويج: لقب PromotionCode؛
+    ترجمة ar رمـز_ترويج: PromotionCode؛
     @دمج صنف رمـز_ترويج {
-        عرف المعرف: لقب id؛
-        عرف مفعل: لقب active؛
-        عرف الرمز: لقب code؛
-        عرف النمط_الحي: لقب livemode؛
-        عرف القسيمة: لقب coupon؛
+        ترجمة ar المعرف: id؛
+        ترجمة ar مفعل: active؛
+        ترجمة ar الرمز: code؛
+        ترجمة ar النمط_الحي: livemode؛
+        ترجمة ar القسيمة: coupon؛
     }
 
-    عرف فـاتورة: لقب Invoice؛
+    ترجمة ar فـاتورة: Invoice؛
     @دمج صنف فـاتورة {
-        عرف المعرف: لقب id؛
-        عرف معرف_الزبون: لقب customerId؛
-        عرف الحالة: لقب status؛
-        عرف العملة: لقب currency؛
-        عرف المجموع: لقب total؛
-        عرف المبلغ_المستحق: لقب amountDue؛
-        عرف المبلغ_المدفوع: لقب amountPaid؛
-        عرف رابط_الفاتورة: لقب hostedInvoiceUrl؛
-        عرف زمن_الاستحقاق: لقب dueDate؛
-        عرف زمن_الإنشاء: لقب created؛
-        عرف بيانات_وصفية: لقب metadata؛
+        ترجمة ar المعرف: id؛
+        ترجمة ar معرف_الزبون: customerId؛
+        ترجمة ar الحالة: status؛
+        ترجمة ar العملة: currency؛
+        ترجمة ar المجموع: total؛
+        ترجمة ar المبلغ_المستحق: amountDue؛
+        ترجمة ar المبلغ_المدفوع: amountPaid؛
+        ترجمة ar رابط_الفاتورة: hostedInvoiceUrl؛
+        ترجمة ar زمن_الاستحقاق: dueDate؛
+        ترجمة ar زمن_الإنشاء: created؛
+        ترجمة ar بيانات_وصفية: metadata؛
     }
 
-    عرف وكـيل: لقب Client؛
+    ترجمة ar وكـيل: Client؛
     @دمج صنف وكـيل {
-        عرف إطناب: لقب verbose؛
-        عرف هات_الزبائن: لقب getCustomers؛
-        عرف هات_زبونا: لقب getCustomer؛
-        عرف أنشئ_زبونا: لقب createCustomer؛
-        عرف احذف_زبونا: لقب deleteCustomer؛
-        عرف أيملك_الزبون_طريقة_دفع_مبدئية: لقب doesCustomerHaveDefaultPaymentMethod؛
-        عرف أضف_طريقة_دفع_مبدئية_للزبون: لقب addCustomerDefaultPaymentMethod؛
-        عرف هات_جلسات_إتمام_الشراء: لقب getCheckoutSessions؛
-        عرف هات_جلسة_إتمام_الشراء: لقب getCheckoutSession؛
-        عرف أنشئ_جلسة_إتمام_شراء: لقب createCheckoutSession؛
-        عرف هات_الرصيد: لقب getBalance؛
-        عرف هات_عمليات_الرصيد: لقب getBalanceTransactions؛
-        عرف هات_عملية_رصيد: لقب getBalanceTransaction؛
-        عرف أنشئ_جلسة_تحكم_بالفوترة: لقب createBillingPortalSession؛
-        عرف هات_الاشتراكات: لقب getSubscriptions؛
-        عرف هات_اشتراكا: لقب getSubscription؛
-        عرف أنشئ_اشتراكا: لقب createSubscription؛
-        عرف حدث_اشتراكا: لقب updateSubscription؛
-        عرف ألغ_اشتراكا: لقب cancelSubscription؛
-        عرف هات_طرق_الدفع: لقب getPaymentMethods؛
-        عرف هات_طريقة_دفع: لقب getPaymentMethod؛
-        عرف هات_رموز_الترويج: لقب getPromotionCodes؛
-        عرف هات_الفواتير: لقب getInvoices؛
-        عرف هات_فاتورة: لقب getInvoice؛
-        عرف أنشئ_فاتورة: لقب createInvoice؛
-        عرف اعتمد_فاتورة: لقب finalizeInvoice؛
-        عرف أرسل_فاتورة: لقب sendInvoice؛
-        عرف أنشئ_عنصر_فاتورة: لقب createInvoiceItem؛
+        ترجمة ar إطناب: verbose؛
+        ترجمة ar هات_الزبائن: getCustomers؛
+        ترجمة ar هات_زبونا: getCustomer؛
+        ترجمة ar أنشئ_زبونا: createCustomer؛
+        ترجمة ar احذف_زبونا: deleteCustomer؛
+        ترجمة ar أيملك_الزبون_طريقة_دفع_مبدئية: doesCustomerHaveDefaultPaymentMethod؛
+        ترجمة ar أضف_طريقة_دفع_مبدئية_للزبون: addCustomerDefaultPaymentMethod؛
+        ترجمة ar هات_جلسات_إتمام_الشراء: getCheckoutSessions؛
+        ترجمة ar هات_جلسة_إتمام_الشراء: getCheckoutSession؛
+        ترجمة ar أنشئ_جلسة_إتمام_شراء: createCheckoutSession؛
+        ترجمة ar هات_الرصيد: getBalance؛
+        ترجمة ar هات_عمليات_الرصيد: getBalanceTransactions؛
+        ترجمة ar هات_عملية_رصيد: getBalanceTransaction؛
+        ترجمة ar أنشئ_جلسة_تحكم_بالفوترة: createBillingPortalSession؛
+        ترجمة ar هات_الاشتراكات: getSubscriptions؛
+        ترجمة ar هات_اشتراكا: getSubscription؛
+        ترجمة ar أنشئ_اشتراكا: createSubscription؛
+        ترجمة ar حدث_اشتراكا: updateSubscription؛
+        ترجمة ar ألغ_اشتراكا: cancelSubscription؛
+        ترجمة ar هات_طرق_الدفع: getPaymentMethods؛
+        ترجمة ar هات_طريقة_دفع: getPaymentMethod؛
+        ترجمة ar هات_رموز_الترويج: getPromotionCodes؛
+        ترجمة ar هات_الفواتير: getInvoices؛
+        ترجمة ar هات_فاتورة: getInvoice؛
+        ترجمة ar أنشئ_فاتورة: createInvoice؛
+        ترجمة ar اعتمد_فاتورة: finalizeInvoice؛
+        ترجمة ar أرسل_فاتورة: sendInvoice؛
+        ترجمة ar أنشئ_عنصر_فاتورة: createInvoiceItem؛
     }
 
-    عرف أخـطاء: لقب Errors؛
+    ترجمة ar أخـطاء: Errors؛
     @دمج وحدة أخـطاء {
-        عرف _غير_موثق_: لقب UNAUTHENTICATED؛
-        عرف _اتصال_: لقب CONNECTION؛
-        عرف _غير_متوقع_: لقب UNEXPECTED؛
-        عرف _غير_موجود_: لقب NOT_FOUND؛
-        عرف _معطى_خاطئ_: لقب INVALID_PARAM؛
-        عرف خـطأ_معطى_خاطئ: لقب InvalidParamError؛
+        ترجمة ar _غير_موثق_: UNAUTHENTICATED؛
+        ترجمة ar _اتصال_: CONNECTION؛
+        ترجمة ar _غير_متوقع_: UNEXPECTED؛
+        ترجمة ar _غير_موجود_: NOT_FOUND؛
+        ترجمة ar _معطى_خاطئ_: INVALID_PARAM؛
+        ترجمة ar خـطأ_معطى_خاطئ: InvalidParamError؛
         @دمج صنف خـطأ_معطى_خاطئ {
-            عرف اسم_المعطى: لقب paramName؛
+            ترجمة ar اسم_المعطى: paramName؛
         }
     }
 }

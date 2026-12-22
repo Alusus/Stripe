@@ -18,32 +18,32 @@
  */
 
 @merge module Stripe {
-    func getSubscriptions(key: String, verbose: Bool): Possible[Array[SrdRef[Subscription]]] {
+    func getSubscriptions(key: String, verbose: Bool): Possible[Array[SRef[Subscription]]] {
         return getRecords[Subscription, convertToSubscription](
             key, String("https://api.stripe.com/v1/subscriptions"), -1, String(), verbose
         );
     }
     
-    func getSubscriptions(key: String, searchString: String, verbose: Bool): Possible[Array[SrdRef[Subscription]]] {
-        def subscriptions: Array[SrdRef[Subscription]];
+    func getSubscriptions(key: String, searchString: String, verbose: Bool): Possible[Array[SRef[Subscription]]] {
+        var subscriptions: Array[SRef[Subscription]];
         def page: String;
         while 1 {
-            def searchUrl: String = "https://api.stripe.com/v1/subscriptions/search";
+            var searchUrl: String = "https://api.stripe.com/v1/subscriptions/search";
             if page != "" searchUrl += String("?page=") + page
             else searchUrl += String("?query=") + Net.uriEncode(searchString);
             def request: Net.Request(searchUrl, key, String("Bearer"));
             request.verbose = verbose;
             request.get();
             if request.responseHttpStatus == 401 {
-                return Possible[Array[SrdRef[Subscription]]].failure(Errors.unauthenticated());
+                return Possible[Array[SRef[Subscription]]].failure(Errors.unauthenticated());
             } else if request.responseHttpStatus == 404 {
-                return Possible[Array[SrdRef[Subscription]]].failure(Errors.notFound());
+                return Possible[Array[SRef[Subscription]]].failure(Errors.notFound());
             } else if request.responseHttpStatus == 0 {
-                return Possible[Array[SrdRef[Subscription]]].failure(Errors.connection());
+                return Possible[Array[SRef[Subscription]]].failure(Errors.connection());
             } else if request.responseHttpStatus != 200 {
-                return Possible[Array[SrdRef[Subscription]]].failure(Errors.unexpected());
+                return Possible[Array[SRef[Subscription]]].failure(Errors.unexpected());
             }
-            def subscriptionsJson: Json = request.responseBody;
+            var subscriptionsJson: Json = request.responseBody;
             if subscriptionsJson("object")~cast[String] == "search_result" {
                 def i: Int;
                 for i = 0, i < subscriptionsJson("data").getLength(), i += 1 {
@@ -56,10 +56,10 @@
                 break;
             }
         }
-        return Possible[Array[SrdRef[Subscription]]].success(subscriptions);
+        return Possible[Array[SRef[Subscription]]].success(subscriptions);
     }
 
-    func getSubscription(key: String, subscriptionId: String, verbose: Bool): Possible[SrdRef[Subscription]] {
+    func getSubscription(key: String, subscriptionId: String, verbose: Bool): Possible[SRef[Subscription]] {
         return getRecord[Subscription, convertToSubscription](
             key, "https://api.stripe.com/v1/subscriptions", subscriptionId, verbose
         );
@@ -75,7 +75,7 @@
         if items.getLength() == 0 {
             return Possible[String].failure(Errors.invalidParam(String("items")));
         }
-        def parameters: String = String.format("customer=%s", customerId.buf);
+        var parameters: String = String.format("customer=%s", customerId.buf);
         def i: Int;
         for i = 0, i < items.getLength(), ++i {
             parameters += String.format(
@@ -86,13 +86,13 @@
         return createSubscription(key, parameters, verbose);
     }
 
-    func convertToSubscription(subscriptionJson: Json): SrdRef[Subscription] {
+    func convertToSubscription(subscriptionJson: Json): SRef[Subscription] {
         def metadata: Map[String, String];
         def i: Int;
         for i = 0, i < subscriptionJson("metadata").getLength(), ++i {
             metadata(subscriptionJson("metadata").getKey(i)) = subscriptionJson("metadata")(i);
         }
-        return SrdRef[Subscription]().{
+        return SRef[Subscription]().{
             alloc()~init(
                 subscriptionJson("id"),
                 subscriptionJson("automatic_tax")("enabled"),
@@ -122,7 +122,7 @@
         );
     }
 
-    func cancelSubscription(key: String, subscriptionId: String, verbose: Bool): SrdRef[Error] {
+    func cancelSubscription(key: String, subscriptionId: String, verbose: Bool): SRef[Error] {
         return deleteRecord[Subscription, convertToSubscription](
             key, "https://api.stripe.com/v1/subscriptions", subscriptionId, verbose
         );

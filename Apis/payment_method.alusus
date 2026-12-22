@@ -18,26 +18,26 @@
  */
 
 @merge module Stripe {
-    func getPaymentMethods(key: String, customerId: String, verbose: Bool): Possible[Array[SrdRef[PaymentMethod]]] {
+    func getPaymentMethods(key: String, customerId: String, verbose: Bool): Possible[Array[SRef[PaymentMethod]]] {
         return getRecords[PaymentMethod, convertToPaymentMethod](
             key, String.format("https://api.stripe.com/v1/customers/%s/payment_methods", customerId.buf),
             -1, String(), verbose
         );
     }
 
-    func getPaymentMethod(key: String, paymentMethodId: String, verbose: Bool): Possible[SrdRef[PaymentMethod]] {
+    func getPaymentMethod(key: String, paymentMethodId: String, verbose: Bool): Possible[SRef[PaymentMethod]] {
         return getRecord[PaymentMethod, convertToPaymentMethod](
             key, "https://api.stripe.com/v1/payment_methods", paymentMethodId, verbose
         );
     }
 
-    func convertToPaymentMethod(paymentMethodObject: Json): SrdRef[PaymentMethod] {
-        def paymentMethod: SrdRef[PaymentMethod];
-        def address: SrdRef[Address];
-        def billingDetails: SrdRef[BillingDetails];
+    func convertToPaymentMethod(paymentMethodObject: Json): SRef[PaymentMethod] {
+        var paymentMethod: SRef[PaymentMethod];
+        var address: SRef[Address];
+        var billingDetails: SRef[BillingDetails];
         if not paymentMethodObject("billing_details").isNull() {
             if paymentMethodObject("billing_details")("address").isNull(){
-                address = SrdRef[Address]().{
+                address = SRef[Address]().{
                     alloc()~init(
                         paymentMethodObject("billing_details")("address")("city"),
                         paymentMethodObject("billing_details")("address")("country"),
@@ -48,11 +48,11 @@
                     )
                 };
             } else {
-                address = SrdRef[Address]().{
+                address = SRef[Address]().{
                     alloc()~init()
                 };
             }
-            billingDetails = SrdRef[BillingDetails](). {
+            billingDetails = SRef[BillingDetails](). {
                 alloc()~init(
                     address,
                     paymentMethodObject("billing_details")("email"),
@@ -61,11 +61,11 @@
                 )
             };
         } else {
-            billingDetails = SrdRef[BillingDetails]().{
+            billingDetails = SRef[BillingDetails]().{
                 alloc()~init()
             };
         }
-        paymentMethod = SrdRef[PaymentMethod](). {
+        paymentMethod = SRef[PaymentMethod](). {
             alloc()~init(
                 paymentMethodObject("id"),
                 billingDetails,

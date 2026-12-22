@@ -1,18 +1,18 @@
 import "Srl/System";
 import "Apm";
-Apm.importPackage("Alusus/Stripe@0.4");
+Apm.importPackage("Alusus/Stripe@1.0");
 use Srl;
 
 def client: Stripe.Client(String(System.getEnv("STRIPE_KEY")));
 client.verbose = false;
 
 Console.print("Create Customer...\n");
-def customerId: String = client.createCustomer(String("email=user123@example.com&name=john"));
+var customerId: String = client.createCustomer(String("email=user123@example.com&name=john"));
 Console.print("Created customer's ID: %s\n", customerId.buf);
 Console.print("Done creating customer.\n\n");
 
 Console.print("Current Customers:\n");
-def customers: Array[SrdRef[Stripe.Customer]];
+var customers: Array[SRef[Stripe.Customer]];
 customers = client.getCustomers();
 def i: Int;
 for i = 0, i < customers.getLength(), i++ {
@@ -23,7 +23,7 @@ for i = 0, i < customers.getLength(), i++ {
 }
 
 Console.print("Balance Array:\n");
-def balanceArray : Array[SrdRef[Stripe.Balance]];
+var balanceArray : Array[SRef[Stripe.Balance]];
 balanceArray = client.getBalance();
 def j: Int;
 for j = 0, j < balanceArray.getLength(), j++ {
@@ -31,7 +31,7 @@ for j = 0, j < balanceArray.getLength(), j++ {
         "type: %s\ncurrency: %s\namount: %f\nsources:\n",
         balanceArray(j).balanceType.buf, balanceArray(j).currency.buf, balanceArray(j).amount
     );
-    def i: Int = 0;
+    var i: Int = 0;
     for i = 0, i < balanceArray(j).sources.getLength(), i++ {
         Console.print(
             "\tsource type: %s\n\tsource amount: %f\n",

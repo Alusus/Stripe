@@ -25,7 +25,7 @@
     func createBillingPortalSession(
         key: String, customerId: CharsPtr, returnUrl: CharsPtr, verbose: Bool
     ): Possible[String] {
-        def parameters: String = String.format(
+        var parameters: String = String.format(
             "customer=%s&return_url=%s"،
             Net.uriEncode(customerId).buf,
             Net.uriEncode(returnUrl).buf

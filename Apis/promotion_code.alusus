@@ -18,14 +18,14 @@
  */
 
 @merge module Stripe {
-    func getPromotionCodes(key: String, code: String, verbose: Bool): Possible[Array[SrdRef[PromotionCode]]] {
+    func getPromotionCodes(key: String, code: String, verbose: Bool): Possible[Array[SRef[PromotionCode]]] {
         return getRecords[PromotionCode, convertToPromotionCode](
             key, String("https://api.stripe.com/v1/promotion_codes?code=") + code, -1, String(), verbose
         );
     }
 
-    func convertToPromotionCode(promotionCodeJson: Json): SrdRef[PromotionCode] {
-        return SrdRef[PromotionCode]().{
+    func convertToPromotionCode(promotionCodeJson: Json): SRef[PromotionCode] {
+        return SRef[PromotionCode]().{
             alloc()~init(
                 promotionCodeJson("id"),
                 promotionCodeJson("active"),
@@ -36,8 +36,8 @@
         };
     }
 
-    func convertToCoupon(couponJson: Json): SrdRef[Coupon] {
-        return SrdRef[Coupon]().{
+    func convertToCoupon(couponJson: Json): SRef[Coupon] {
+        return SRef[Coupon]().{
             alloc()~init(
                 couponJson("id"),
                 couponJson("name"),

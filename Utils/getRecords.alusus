@@ -20,8 +20,8 @@
 @merge module Stripe {
     func getRecords [RecordType: type, convertor: function] (
         key: String, url: String, limit: Int, startId: String, verbose: Bool
-    ): Possible[Array[SrdRef[RecordType]]] {
-        def records: Array[SrdRef[RecordType]];
+    ): Possible[Array[SRef[RecordType]]] {
+        var records: Array[SRef[RecordType]];
         while 1 {
             def requestUrl: String;
             if startId == "" {
@@ -36,17 +36,17 @@
             request.verbose = verbose;
             request.get();
             if request.responseHttpStatus == 401 {
-                return Possible[Array[SrdRef[RecordType]]].failure(Errors.unauthenticated());
+                return Possible[Array[SRef[RecordType]]].failure(Errors.unauthenticated());
             } else if request.responseHttpStatus == 404 {
-                return Possible[Array[SrdRef[RecordType]]].failure(Errors.notFound());
+                return Possible[Array[SRef[RecordType]]].failure(Errors.notFound());
             } else if request.responseHttpStatus == 0 {
-                return Possible[Array[SrdRef[RecordType]]].failure(Errors.connection());
+                return Possible[Array[SRef[RecordType]]].failure(Errors.connection());
             } else if request.responseHttpStatus != 200 {
-                return Possible[Array[SrdRef[RecordType]]].failure(Errors.unexpected());
+                return Possible[Array[SRef[RecordType]]].failure(Errors.unexpected());
             }
-            def recordsJson: Json = request.responseBody;
+            var recordsJson: Json = request.responseBody;
             if recordsJson("object")~cast[String] == "list" {
-                def length: Int = recordsJson("data").getLength();
+                var length: Int = recordsJson("data").getLength();
                 if limit != -1 {
                     if length > limit length = limit;
                     limit -= length;
@@ -62,6 +62,6 @@
                 break;
             }
         }
-        return Possible[Array[SrdRef[RecordType]]].success(records);
+        return Possible[Array[SRef[RecordType]]].success(records);
     }
 }

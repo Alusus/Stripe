@@ -20,7 +20,7 @@
 @merge module Stripe {
     func deleteRecord [RecordType: type, convertor: function] (
         key: String, url: CharsPtr, id: CharsPtr, verbose: Bool
-    ): SrdRef[Error] {
+    ): SRef[Error] {
         def request: Net.Request(String.format("%s/%s", url, id), key, String("Bearer"));
         request.verbose = verbose;
         request.delete();
@@ -33,6 +33,6 @@
         } else if request.responseHttpStatus != 200 {
             return Errors.unexpected();
         }
-        return SrdRef[Error]();
+        return SRef[Error]();
     }
 }

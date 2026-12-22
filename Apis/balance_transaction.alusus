@@ -20,27 +20,27 @@
 @merge module Stripe {
     func getBalanceTransactions(
         key: String, limit: Int, startId: String, verbose: Bool
-    ): Possible[Array[SrdRef[BalanceTransaction]]] {
+    ): Possible[Array[SRef[BalanceTransaction]]] {
         return getRecords[BalanceTransaction, convertToBalanceTransaction](
-            key, String("https:/api.stripe.com/v1/balance_transactions"), limit, startId, verbose
+            key, String("https://api.stripe.com/v1/balance_transactions"), limit, startId, verbose
         );
     }
 
-    func getBalanceTransaction(key: String, id: String, verbose: Bool): SrdRef[BalanceTransaction] {
-        return getRecords[BalanceTransaction, convertToBalanceTransaction](
-            key, "https:/api.stripe.com/v1/balance_transactions", id, verbose
+    func getBalanceTransaction(key: String, id: String, verbose: Bool): Possible[SRef[BalanceTransaction]] {
+        return getRecord[BalanceTransaction, convertToBalanceTransaction](
+            key, "https://api.stripe.com/v1/balance_transactions", id, verbose
         );
     }
 
-    func convertToBalanceTransaction(balanceTransactionJson: Json): SrdRef[BalanceTransaction] {
-        def balanceTransaction: SrdRef[BalanceTransaction];
-        def i: Int = 0;
+    func convertToBalanceTransaction(balanceTransactionJson: Json): SRef[BalanceTransaction] {
+        var balanceTransaction: SRef[BalanceTransaction];
+        var i: Int = 0;
         def feeDetails: Array[String];
         for i = 0, i < balanceTransactionJson("fee_details").getLength(), i++ {
             feeDetails.add(balanceTransactionJson("fee_details")(i));
         }
 
-        balanceTransaction = SrdRef[BalanceTransaction](). {
+        balanceTransaction = SRef[BalanceTransaction](). {
             alloc()~init(
                 balanceTransactionJson("id"),
                 balanceTransactionJson("amount"),

@@ -28,8 +28,8 @@ import "Srl/Console";
 import "Srl/Possible";
 
 import "Apm";
-Apm.importPackage("Alusus/Json@0.3");
-Apm.importPackage("Alusus/Sle@0.3", { "Srl/Net.alusus", "Srl/enums.alusus" });
+Apm.importPackage("Alusus/Json@1.0");
+Apm.importPackage("Alusus/Sle@1.0", { "Srl/Net.alusus", "Srl/enums.alusus" });
 
 import "Models/Source";
 import "Models/Balance";
@@ -64,7 +64,7 @@ import "Errors";
 
     class Client {
         def key: String;
-        def verbose: Bool = true;
+        var verbose: Bool = true;
 
         handler this~init() {
         }
@@ -75,19 +75,19 @@ import "Errors";
 
         // Customer APIs
 
-        handler this.getCustomers(): Possible[Array[SrdRef[Customer]]] {
+        handler this.getCustomers(): Possible[Array[SRef[Customer]]] {
             return Stripe.getCustomers(this.key, -1, String(), this.verbose);
         }
         
-        handler this.getCustomers(limit: Int): Possible[Array[SrdRef[Customer]]] {
+        handler this.getCustomers(limit: Int): Possible[Array[SRef[Customer]]] {
             return Stripe.getCustomers(this.key, limit, String(), this.verbose);
         }
         
-        handler this.getCustomers(limit: Int, startId: String): Possible[Array[SrdRef[Customer]]] {
+        handler this.getCustomers(limit: Int, startId: String): Possible[Array[SRef[Customer]]] {
             return Stripe.getCustomers(this.key, limit, startId, this.verbose);
         }
 
-        handler this.getCustomer(customerId: String): Possible[SrdRef[Customer]] {
+        handler this.getCustomer(customerId: String): Possible[SRef[Customer]] {
             return Stripe.getCustomer(this.key, customerId, this.verbose);
         }
 
@@ -102,25 +102,25 @@ import "Errors";
             return Stripe.doesCustomerHaveDefaultPaymentMethod(this.key, customerId, this.verbose);
         }
 
-        handler this.addCustomerDefaultPaymentMethod(customerId: String, paymentMethodId: String): SrdRef[Error] {
+        handler this.addCustomerDefaultPaymentMethod(customerId: String, paymentMethodId: String): SRef[Error] {
             return Stripe.addCustomerDefaultPaymentMethod(this.key, customerId, paymentMethodId, this.verbose);
         }
 
         // Chekcout Session APIs
 
-        handler this.getCheckoutSessions(): Possible[Array[SrdRef[CheckoutSession]]] {
+        handler this.getCheckoutSessions(): Possible[Array[SRef[CheckoutSession]]] {
             return Stripe.getCheckoutSessions(this.key, -1, String(), this.verbose);
         }
 
-        handler this.getCheckoutSessions(limit: Int): Possible[Array[SrdRef[CheckoutSession]]] {
+        handler this.getCheckoutSessions(limit: Int): Possible[Array[SRef[CheckoutSession]]] {
             return Stripe.getCheckoutSessions(this.key, limit, String(), this.verbose);
         }
 
-        handler this.getCheckoutSessions(limit: Int, startId: String): Possible[Array[SrdRef[CheckoutSession]]] {
+        handler this.getCheckoutSessions(limit: Int, startId: String): Possible[Array[SRef[CheckoutSession]]] {
             return Stripe.getCheckoutSessions(this.key, limit, startId, this.verbose);
         }
 
-        handler this.getCheckoutSession(sessionId: String): Possible[SrdRef[CheckoutSession]] {
+        handler this.getCheckoutSession(sessionId: String): Possible[SRef[CheckoutSession]] {
             return Stripe.getCheckoutSession(this.key, sessionId, this.verbose);
         }
 
@@ -140,25 +140,25 @@ import "Errors";
 
         // Balance APIs
 
-        handler this.getBalance(): Possible[Array[SrdRef[Balance]]] {
+        handler this.getBalance(): Possible[Array[SRef[Balance]]] {
             return Stripe.getBalance(this.key, this.verbose);
         }
 
         // Balance Transaction APIs
 
-        handler this.getBalanceTransactions(): Possible[Array[SrdRef[BalanceTransaction]]] {
+        handler this.getBalanceTransactions(): Possible[Array[SRef[BalanceTransaction]]] {
             return Stripe.getBalanceTransactions(this.key, -1, String(), this.verbose);
         }
 
-        handler this.getBalanceTransactions(limit: Int): Possible[Array[SrdRef[BalanceTransaction]]] {
+        handler this.getBalanceTransactions(limit: Int): Possible[Array[SRef[BalanceTransaction]]] {
             return Stripe.getBalanceTransactions(this.key, limit, String(), this.verbose);
         }
 
-        handler this.getBalanceTransactions(limit: Int, startId: String): Possible[Array[SrdRef[BalanceTransaction]]] {
+        handler this.getBalanceTransactions(limit: Int, startId: String): Possible[Array[SRef[BalanceTransaction]]] {
             return Stripe.getBalanceTransactions(this.key, limit, startId, this.verbose);
         }
 
-        handler this.getBalanceTransaction(id: String): Possible[SrdRef[BalanceTransaction]] {
+        handler this.getBalanceTransaction(id: String): Possible[SRef[BalanceTransaction]] {
             return Stripe.getBalanceTransaction(this.key, id, this.verbose);
         }
 
@@ -174,15 +174,15 @@ import "Errors";
 
         // Subscription APIs
 
-        handler this.getSubscriptions(): Possible[Array[SrdRef[Subscription]]] {
+        handler this.getSubscriptions(): Possible[Array[SRef[Subscription]]] {
             return Stripe.getSubscriptions(this.key, this.verbose);
         }
         
-        handler this.getSubscriptions(searchString: String): Possible[Array[SrdRef[Subscription]]] {
+        handler this.getSubscriptions(searchString: String): Possible[Array[SRef[Subscription]]] {
             return Stripe.getSubscriptions(this.key, searchString, this.verbose);
         }
 
-        handler this.getSubscription(subscriptionId: String): Possible[SrdRef[Subscription]] {
+        handler this.getSubscription(subscriptionId: String): Possible[SRef[Subscription]] {
             return Stripe.getSubscription(this.key, subscriptionId, this.verbose);
         }
 
@@ -198,23 +198,23 @@ import "Errors";
             return Stripe.updateSubscription(this.key, subscriptionId, parameters, this.verbose);
         }
 
-        handler this.cancelSubscription(subscriptionId: String): SrdRef[Error] {
+        handler this.cancelSubscription(subscriptionId: String): SRef[Error] {
             return Stripe.cancelSubscription(this.key, subscriptionId, this.verbose);
         }
 
         // PaymentMethod APIs
 
-        handler this.getPaymentMethods(customerId: String): Possible[Array[SrdRef[PaymentMethod]]] {
+        handler this.getPaymentMethods(customerId: String): Possible[Array[SRef[PaymentMethod]]] {
             return Stripe.getPaymentMethods(this.key, customerId, this.verbose);
         }
 
-        handler this.getPaymentMethod(paymentMethodId: String): Possible[SrdRef[PaymentMethod]] {
+        handler this.getPaymentMethod(paymentMethodId: String): Possible[SRef[PaymentMethod]] {
             return Stripe.getPaymentMethod(this.key, paymentMethodId, this.verbose);
         }
 
         // PromotionCode APIs
 
-        handler this.getPromotionCodes(code: String): Possible[Array[SrdRef[PromotionCode]]] {
+        handler this.getPromotionCodes(code: String): Possible[Array[SRef[PromotionCode]]] {
             return Stripe.getPromotionCodes(this.key, code, this.verbose);
         }
 
