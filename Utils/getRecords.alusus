@@ -23,13 +23,16 @@
     ): Possible[Array[SRef[RecordType]]] {
         var records: Array[SRef[RecordType]];
         while 1 {
-            def requestUrl: String;
+            var requestUrl: String;
             if startId == "" {
                 requestUrl = url;
             } else {
-                requestUrl = String.format("%s?starting_after=%s", url.buf, startId.buf);
+                // The url may already have query parameters, such as filters.
+                var separator: Char = '?';
+                if url.find('?') != -1 separator = '&';
+                requestUrl = String.format("%s%cstarting_after=%s", url.buf, separator, startId.buf);
             }
-            def request: Net.Request(requestUrl, key, String("Bearer"));
+            var request: Net.Request(requestUrl, key, String("Bearer"));
             request.verbose = verbose;
             request.get();
             if request.responseHttpStatus == 401 {
@@ -48,8 +51,7 @@
                     if length > limit length = limit;
                     limit -= length;
                 }
-                def i: Int;
-                for i = 0, i < length, i += 1 {
+                for i: Int = 0, i < length, i += 1 {
                     records.add(convertor(recordsJson("data")(i)));
                 }
                 if limit == 0 or not recordsJson("has_more") break;

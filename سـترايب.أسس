@@ -160,12 +160,28 @@
         ترجمة ar القسيمة: coupon؛
     }
 
+    ترجمة ar فـاتورة: Invoice؛
+    @دمج صنف فـاتورة {
+        ترجمة ar المعرف: id؛
+        ترجمة ar معرف_الزبون: customerId؛
+        ترجمة ar الحالة: status؛
+        ترجمة ar العملة: currency؛
+        ترجمة ar المجموع: total؛
+        ترجمة ar المبلغ_المستحق: amountDue؛
+        ترجمة ar المبلغ_المدفوع: amountPaid؛
+        ترجمة ar رابط_الفاتورة: hostedInvoiceUrl؛
+        ترجمة ar زمن_الاستحقاق: dueDate؛
+        ترجمة ar زمن_الإنشاء: created؛
+        ترجمة ar بيانات_وصفية: metadata؛
+    }
+
     ترجمة ar وكـيل: Client؛
     @دمج صنف وكـيل {
         ترجمة ar إطناب: verbose؛
         ترجمة ar هات_الزبائن: getCustomers؛
         ترجمة ar هات_زبونا: getCustomer؛
         ترجمة ar أنشئ_زبونا: createCustomer؛
+        ترجمة ar احذف_زبونا: deleteCustomer؛
         ترجمة ar أيملك_الزبون_طريقة_دفع_مبدئية: doesCustomerHaveDefaultPaymentMethod؛
         ترجمة ar أضف_طريقة_دفع_مبدئية_للزبون: addCustomerDefaultPaymentMethod؛
         ترجمة ar هات_جلسات_إتمام_الشراء: getCheckoutSessions؛
@@ -183,6 +199,12 @@
         ترجمة ar هات_طرق_الدفع: getPaymentMethods؛
         ترجمة ar هات_طريقة_دفع: getPaymentMethod؛
         ترجمة ar هات_رموز_الترويج: getPromotionCodes؛
+        ترجمة ar هات_الفواتير: getInvoices؛
+        ترجمة ar هات_فاتورة: getInvoice؛
+        ترجمة ar أنشئ_فاتورة: createInvoice؛
+        ترجمة ar اعتمد_فاتورة: finalizeInvoice؛
+        ترجمة ar أرسل_فاتورة: sendInvoice؛
+        ترجمة ar أنشئ_عنصر_فاتورة: createInvoiceItem؛
     }
 
     ترجمة ar أخـطاء: Errors؛
