@@ -32,8 +32,8 @@
             return Possible[Array[SRef[Balance]]].failure(Errors.unexpected());
         }
         var balanceObject: Json = request.responseBody;
-        var i: int = 0;
-        var j: int = 0;
+        var i: Int = 0;
+        var j: Int = 0;
         var source: SRef[Source];
         var balance: SRef[Balance];
         for i = 0, i < balanceObject("available").getLength(), i += 1 {
