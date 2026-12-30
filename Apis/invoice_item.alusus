@@ -18,7 +18,33 @@
  */
 
 @merge module Stripe {
+    // Lists all the invoice items that match the given query parameters, such as "invoice=in_x".
+    func getInvoiceItems(key: String, parameters: String, verbose: Bool): Possible[Array[SRef[InvoiceItem]]] {
+        return getRecords[InvoiceItem, convertToInvoiceItem](
+            key, String("https://api.stripe.com/v1/invoiceitems?limit=100&") + parameters, -1, String(), verbose
+        );
+    }
+
     func createInvoiceItem(key: String, parameters: String, verbose: Bool): Possible[String] {
         return postRecord(key, String("https://api.stripe.com/v1/invoiceitems"), parameters, verbose);
+    }
+
+    func convertToInvoiceItem(invoiceItemJson: Json): SRef[InvoiceItem] {
+        var metadata: Map[String, String];
+        for i: Int = 0, i < invoiceItemJson("metadata").getLength(), ++i {
+            metadata(invoiceItemJson("metadata").getKey(i)) = invoiceItemJson("metadata")(i);
+        }
+        return SRef[InvoiceItem]()~use_in(self) no_injection {
+            self.alloc()~init(
+                invoiceItemJson("id"),
+                invoiceItemJson("customer"),
+                invoiceItemJson("invoice"),
+                invoiceItemJson("description"),
+                invoiceItemJson("quantity"),
+                invoiceItemJson("amount"),
+                invoiceItemJson("currency"),
+                metadata
+            )
+        };
     }
 }

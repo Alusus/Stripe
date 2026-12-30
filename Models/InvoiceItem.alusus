@@ -1,0 +1,48 @@
+/*
+ * Copyright (C) 2026 Sarmad Abdullah
+ *
+ * This file is part of Alusus Stripe library.
+ *
+ * This library is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Lesser General Public
+ * License as published by the Free Software Foundation; either
+ * version 3 of the License, or (at your option) any later version.
+ *
+ * This library is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+ * Lesser General Public License for more details.
+ *
+ * You should have received a copy of the GNU Lesser General Public
+ * License along with this library; if not, see <https://www.gnu.org/licenses/>.
+ */
+
+@merge module Stripe {
+    class InvoiceItem {
+        def id: String;
+        def customerId: String;
+        def invoiceId: Nullable[String];
+        def description: Nullable[String];
+        def quantity: Int[64];
+        def amount: Int[64];
+        def currency: String;
+        def metadata: Map[String, String];
+
+        handler this~init() {
+        }
+
+        handler this~init(
+            id: String, customerId: String, invoiceId: Nullable[String], description: Nullable[String],
+            quantity: Int[64], amount: Int[64], currency: String, metadata: Map[String, String]
+        ) {
+            this.id = id;
+            this.customerId = customerId;
+            this.invoiceId = invoiceId;
+            this.description = description;
+            this.quantity = quantity;
+            this.amount = amount;
+            this.currency = currency;
+            this.metadata = metadata;
+        }
+    }
+}

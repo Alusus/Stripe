@@ -175,6 +175,18 @@
         ترجمة ar بيانات_وصفية: metadata؛
     }
 
+    ترجمة ar عـنصر_فاتورة: InvoiceItem؛
+    @دمج صنف عـنصر_فاتورة {
+        ترجمة ar المعرف: id؛
+        ترجمة ar معرف_الزبون: customerId؛
+        ترجمة ar معرف_الفاتورة: invoiceId؛
+        ترجمة ar الوصف: description؛
+        ترجمة ar الكمية: quantity؛
+        ترجمة ar المبلغ: amount؛
+        ترجمة ar العملة: currency؛
+        ترجمة ar بيانات_وصفية: metadata؛
+    }
+
     ترجمة ar وكـيل: Client؛
     @دمج صنف وكـيل {
         ترجمة ar إطناب: verbose؛
@@ -204,6 +216,7 @@
         ترجمة ar أنشئ_فاتورة: createInvoice؛
         ترجمة ar اعتمد_فاتورة: finalizeInvoice؛
         ترجمة ar أرسل_فاتورة: sendInvoice؛
+        ترجمة ar هات_عناصر_الفاتورة: getInvoiceItems؛
         ترجمة ar أنشئ_عنصر_فاتورة: createInvoiceItem؛
     }
 

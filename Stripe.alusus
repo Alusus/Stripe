@@ -43,6 +43,7 @@ import "Models/PaymentMethod";
 import "Models/Coupon";
 import "Models/PromotionCode";
 import "Models/Invoice";
+import "Models/InvoiceItem";
 import "Utils/getRecord";
 import "Utils/getRecords";
 import "Utils/postRecord";
@@ -241,6 +242,10 @@ import "Errors";
         }
 
         // Invoice Item APIs
+
+        handler this.getInvoiceItems(parameters: String): Possible[Array[SRef[InvoiceItem]]] {
+            return Stripe.getInvoiceItems(this.key, parameters, this.verbose);
+        }
 
         handler this.createInvoiceItem(parameters: String): Possible[String] {
             return Stripe.createInvoiceItem(this.key, parameters, this.verbose);
